@@ -1,0 +1,790 @@
+/* ============================================
+   War Thunder Tactical Operations - Styles
+   Serious Military HUD Design
+   ============================================ */
+
+/* CSS Variables - Military Palette */
+:root {
+    --armor-black: #0d0d0d;
+    --armor-dark: #1a1a1a;
+    --armor-gray: #2a2a2a;
+    --armor-light: #3a3a3a;
+    --tactical-amber: #e8ac1e;
+    --tactical-amber-dim: #b8860b;
+    --tactical-green: #4a6741;
+    --tactical-red: #8b0000;
+    --hud-cyan: #00bfff;
+    --hud-white: #e0e0e0;
+    --hud-dim: #888;
+    --overlay-dark: rgba(0, 0, 0, 0.75);
+    --glass-dim: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --transition-fast: all 0.2s ease;
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--armor-black);
+    color: var(--hud-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Video Background */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.video-background video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at center, var(--overlay-dark) 0%, rgba(0, 0, 0, 0.85) 70%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+/* HUD Overlay */
+.hud-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hud-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 100px 100px;
+}
+
+.hud-crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(232, 172, 30, 0.3);
+}
+
+.hud-crosshair::before,
+.hud-crosshair::after {
+    content: '';
+    position: absolute;
+    background: rgba(232, 172, 30, 0.5);
+}
+
+.hud-crosshair::before {
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.hud-crosshair::after {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Snow Canvas */
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Container */
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 30px;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.logo-block {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tank-silhouette-icon {
+    width: 100%;
+    height: 100%;
+    color: var(--tactical-amber);
+}
+
+.logo-text h1 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    color: var(--hud-white);
+    margin: 0;
+}
+
+.logo-subtitle {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--tactical-amber);
+    margin-top: 2px;
+}
+
+.year-display {
+    text-align: right;
+}
+
+.year-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--hud-dim);
+    margin-bottom: 4px;
+}
+
+.year-value {
+    font-family: 'Black Ops One', cursive;
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    color: var(--tactical-amber);
+}
+
+/* Main Grid Layout */
+.main-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr 280px;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Panel Styles */
+.stats-panel,
+.achievements-panel {
+    background: var(--glass-dim);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 20px;
+}
+
+.panel-icon {
+    font-size: 1.2rem;
+    color: var(--tactical-amber);
+}
+
+.panel-header h2 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--hud-white);
+    margin: 0;
+}
+
+/* Player Section */
+.player-section {
+    margin-bottom: 25px;
+}
+
+.player-id {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.id-badge {
+    background: rgba(232, 172, 30, 0.1);
+    border-left: 3px solid var(--tactical-amber);
+    padding: 10px 12px;
+}
+
+.id-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--hud-dim);
+    margin-bottom: 4px;
+}
+
+.id-value {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: var(--hud-white);
+}
+
+/* Combat Stats */
+.combat-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--hud-dim);
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.3rem;
+    color: var(--hud-white);
+}
+
+.stat-value.accent {
+    color: var(--tactical-amber);
+}
+
+.stat-unit {
+    font-size: 0.8rem;
+    color: var(--hud-dim);
+    margin-left: 2px;
+}
+
+/* Performance Graph */
+.performance-graph {
+    height: 80px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    padding: 10px;
+}
+
+#performance-chart {
+    width: 100%;
+    height: 100%;
+}
+
+/* Content Area */
+.content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(232, 172, 30, 0.1) 20%, 
+        rgba(232, 172, 30, 0.1) 80%, 
+        transparent 100%);
+    border: 1px solid var(--glass-border);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner-content h2 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: var(--hud-white);
+    margin: 0 0 5px 0;
+}
+
+.banner-content p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--tactical-amber);
+    margin: 0;
+}
+
+.banner-decoration {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.deco-line {
+    width: 50px;
+    height: 1px;
+    background: var(--tactical-amber);
+}
+
+.deco-symbol {
+    color: var(--tactical-amber);
+    font-size: 1.2rem;
+}
+
+/* Featured Tank */
+.featured-tank {
+    background: var(--glass-dim);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+}
+
+.tank-showcase {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.tank-image-container {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.tank-main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tank-overlay-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    display: flex;
+    justify-content: space-between;
+}
+
+.tank-class {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--hud-dim);
+}
+
+.tank-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--tactical-green);
+}
+
+.tank-status::before {
+    content: '● ';
+    color: var(--tactical-green);
+}
+
+.tank-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tank-name {
+    font-family: 'Black Ops One', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--tactical-amber);
+    margin: 0 0 20px 0;
+}
+
+.tank-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-left: 2px solid var(--tactical-amber);
+}
+
+.spec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--hud-dim);
+    letter-spacing: 1px;
+}
+
+.spec-value {
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.9rem;
+    color: var(--hud-white);
+}
+
+/* Tank Selector */
+.tank-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.tank-thumbnail {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    overflow: hidden;
+}
+
+.tank-thumbnail:hover {
+    border-color: var(--tactical-amber);
+}
+
+.tank-thumbnail.active {
+    border-color: var(--tactical-amber);
+    box-shadow: 0 0 15px rgba(232, 172, 30, 0.3);
+}
+
+.tank-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumb-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--hud-white);
+    text-align: center;
+}
+
+/* Achievements Panel */
+.awards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.award-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    transition: var(--transition-fast);
+}
+
+.award-item:hover {
+    border-color: var(--tactical-amber);
+    background: rgba(232, 172, 30, 0.05);
+}
+
+.award-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(232, 172, 30, 0.1);
+    border: 1px solid var(--tactical-amber);
+    font-family: 'Black Ops One', cursive;
+    font-size: 1.2rem;
+    color: var(--tactical-amber);
+}
+
+.award-info {
+    flex: 1;
+}
+
+.award-title {
+    display: block;
+    font-family: 'Black Ops One', cursive;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: var(--hud-white);
+    margin-bottom: 3px;
+}
+
+.award-desc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--hud-dim);
+}
+
+/* CTA Button */
+.cta-section {
+    margin-top: auto;
+}
+
+.cta-button {
+    width: 100%;
+    padding: 15px 20px;
+    background: transparent;
+    border: 2px solid var(--tactical-amber);
+    font-family: 'Black Ops One', cursive;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    color: var(--tactical-amber);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cta-button:hover {
+    background: var(--tactical-amber);
+    color: var(--armor-black);
+}
+
+.cta-button:hover .cta-arrow {
+    transform: translateX(5px);
+}
+
+.cta-arrow {
+    transition: var(--transition-fast);
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--glass-border);
+    padding: 25px 0;
+    margin-top: 20px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--hud-dim);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--tactical-green);
+    border-radius: 50%;
+    animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.status-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--tactical-green);
+}
+
+.age-rating {
+    font-family: 'Black Ops One', cursive;
+    font-size: 1rem;
+    color: var(--hud-dim);
+    padding: 5px 12px;
+    border: 1px solid var(--glass-border);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-panel,
+    .achievements-panel {
+        order: -1;
+    }
+    
+    .tank-showcase {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .logo-block {
+        flex-direction: column;
+    }
+    
+    .year-display {
+        text-align: center;
+    }
+    
+    .welcome-banner {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .banner-decoration {
+        display: none;
+    }
+    
+    .tank-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .tank-name {
+        font-size: 1.5rem;
+    }
+    
+    .tank-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-value {
+        font-size: 1.1rem;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scroll Animations */
+.stats-panel,
+.achievements-panel,
+.content-area,
+.featured-tank {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.stats-panel { animation-delay: 0.1s; }
+.achievements-panel { animation-delay: 0.2s; }
+.content-area { animation-delay: 0.3s; }
+.featured-tank { animation-delay: 0.4s; }

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War Thunder - Tactical Operations 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Video -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-military-tank-driving-through-snow-52240-large.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="hud-overlay">
+            <div class="hud-grid"></div>
+            <div class="hud-crosshair"></div>
+        </div>
+    </div>
+
+    <!-- Snow Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-block">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 50 50" class="tank-silhouette-icon">
+                            <path d="M10 35 L15 20 L35 20 L40 35 Z" fill="currentColor"/>
+                            <rect x="18" y="10" width="14" height="12" rx="1" fill="currentColor"/>
+                            <rect x="23" y="6" width="4" height="6" rx="1" fill="currentColor"/>
+                            <circle cx="14" cy="38" r="5" fill="currentColor"/>
+                            <circle cx="36" cy="38" r="5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>WAR THUNDER</h1>
+                        <span class="logo-subtitle">TACTICAL OPERATIONS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="year-display">
+                    <span class="year-label">MISSION YEAR</span>
+                    <span class="year-value">2026</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid Layout -->
+        <main class="main-grid">
+            <!-- Left Panel - Player Stats -->
+            <aside class="stats-panel">
+                <div class="panel-header">
+                    <span class="panel-icon">◈</span>
+                    <h2>PILOT DATA</h2>
+                </div>
+                
+                <div class="player-section">
+                    <div class="player-id">
+                        <div class="id-badge">
+                            <span class="id-label">CALLSIGN</span>
+                            <span class="id-value">MRTEMON</span>
+                        </div>
+                        <div class="id-badge">
+                            <span class="id-label">RANK</span>
+                            <span class="id-value">COMMANDER</span>
+                        </div>
+                    </div>
+                    
+                    <div class="combat-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">TOTAL BATTLES</span>
+                            <span class="stat-value" data-value="6132">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">VICTORY RATE</span>
+                            <span class="stat-value accent" data-value="53.33">0<span class="stat-unit">%</span></span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">K/D RATIO</span>
+                            <span class="stat-value" data-value="1.5">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">KILLS/BATTLE</span>
+                            <span class="stat-value" data-value="2.4">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">AVG. LIFETIME</span>
+                            <span class="stat-value" data-value="3.0">0<span class="stat-unit">min</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-graph">
+                    <canvas id="performance-chart"></canvas>
+                </div>
+            </aside>
+
+            <!-- Center - Main Content -->
+            <section class="content-area">
+                <div class="welcome-banner">
+                    <div class="banner-content">
+                        <h2>OPERATIONAL SUMMARY</h2>
+                        <p>TACTICAL REVIEW // YEAR 2026</p>
+                    </div>
+                    <div class="banner-decoration">
+                        <div class="deco-line"></div>
+                        <span class="deco-symbol">▶</span>
+                        <div class="deco-line"></div>
+                    </div>
+                </div>
+
+                <!-- Featured Tank -->
+                <div class="featured-tank">
+                    <div class="tank-showcase">
+                        <div class="tank-image-container">
+                            <img src="imgs/war_thunder_m1a1_aim_wiki_card.jpg" alt="M1A1 AIM Abrams" class="tank-main-image" id="main-tank-image">
+                            <div class="tank-overlay-info">
+                                <span class="tank-class">MBT // USA</span>
+                                <span class="tank-status">READY</span>
+                            </div>
+                        </div>
+                        <div class="tank-details">
+                            <h3 class="tank-name" id="tank-name">M1A1 AIM</h3>
+                            <div class="tank-specs">
+                                <div class="spec-row">
+                                    <span class="spec-label">CALIBER</span>
+                                    <span class="spec-value">120mm</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">ARMOR</span>
+                                    <span class="spec-value">COMPOSITE</span>
+                                </div>
+                                <div class="spec-row">
+                                    <span class="spec-label">SPEED</span>
+                                    <span class="spec-value">67 km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tank Selector -->
+                    <div class="tank-selector">
+                        <div class="tank-thumbnail active" data-tank="m1a1" data-name="M1A1 AIM" data-specs="120mm|Composite|67 km/h" data-image="imgs/war_thunder_m1a1_aim_wiki_card.jpg">
+                            <img src="imgs/war_thunder_m1a1_aim_wiki_card.jpg" alt="M1A1 AIM">
+                            <span class="thumb-label">M1A1 AIM</span>
+                        </div>
+                        <div class="tank-thumbnail" data-tank="m60a3" data-name="M60A3 TTS" data-specs="105mm|Steel|48 km/h" data-image="imgs/war_thunder_m60a3_tts_xray_side_view.jpg">
+                            <img src="imgs/war_thunder_m60a3_tts_xray_side_view.jpg" alt="M60A3 TTS">
+                            <span class="thumb-label">M60A3 TTS</span>
+                        </div>
+                        <div class="tank-thumbnail" data-tank="xm800t" data-name="XM800T" data-specs="20mm|Armored|89 km/h" data-image="imgs/XM800T_armored_vehicle_turret_detail_render.jpg">
+                            <img src="imgs/XM800T_armored_vehicle_turret_detail_render.jpg" alt="XM800T">
+                            <span class="thumb-label">XM800T</span>
+                        </div>
+                        <div class="tank-thumbnail" data-tank="xm246" data-name="XM246" data-specs="35mm AA|Radar|56 km/h" data-image="imgs/war_thunder_xm246_spaag_render.jpg">
+                            <img src="imgs/war_thunder_xm246_spaag_render.jpg" alt="XM246">
+                            <span class="thumb-label">XM246</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Achievements -->
+            <aside class="achievements-panel">
+                <div class="panel-header">
+                    <span class="panel-icon">★</span>
+                    <h2>AWARDS</h2>
+                </div>
+                
+                <div class="awards-list">
+                    <div class="award-item">
+                        <div class="award-icon">V</div>
+                        <div class="award-info">
+                            <span class="award-title">VICTORIOUS</span>
+                            <span class="award-desc">53.33% Win Rate</span>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-icon">+</div>
+                        <div class="award-info">
+                            <span class="award-title">PRECISION</span>
+                            <span class="award-desc">1.5 K/D Ratio</span>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-icon">X</div>
+                        <div class="award-info">
+                            <span class="award-title">DESTRUCTOR</span>
+                            <span class="award-desc">2.4 Kills/Battle</span>
+                        </div>
+                    </div>
+                    <div class="award-item">
+                        <div class="award-icon">T</div>
+                        <div class="award-info">
+                            <span class="award-title">SURVIVOR</span>
+                            <span class="award-desc">3.0 min Avg Life</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <button class="cta-button">
+                        <span class="cta-text">DEPLOY TO BATTLE</span>
+                        <span class="cta-arrow">→</span>
+                    </button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <span class="copyright">© 2026 GAIJIN ENTERTAINMENT</span>
+                </div>
+                <div class="footer-center">
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">SYSTEM OPERATIONAL</span>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <span class="age-rating">12+</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
